@@ -3,6 +3,8 @@ __pycache__/
 *.pyc
 .env
 data/*.sqlite3
+data/source/
+data/problems.json
 data/media/*
 data/*.log
 data/*.pid

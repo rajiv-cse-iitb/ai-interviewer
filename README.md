@@ -106,12 +106,32 @@ The DSA round includes tested coding questions, and the setup screen has a separ
 
 Problems are indexed in `app/problem_bank.py` in LeetCode format: slug, title,
 difficulty, tags, description, examples, constraints, starter code, hints, solution,
-and test cases. The built-in bank currently holds 16 problems (6 Easy, 6 Medium,
-4 Hard), each with reference solutions that pass their own tests. To index more
-problems, put a JSON list with the same fields at `data/problems.json` (or set
-`PROBLEMS_JSON_PATH`); entries are validated and override built-ins by slug. Problem
-statements here are written in this project's own words, so the bank is a curated
-index rather than a copy of the full LeetCode catalogue.
+and test cases. The built-in bank holds 16 problems (6 Easy, 6 Medium, 4 Hard),
+each with a reference solution that passes its own tests.
+
+The full LeetCode catalogue — 2,913 free problems with statements, examples,
+constraints, hints, starter code, and editorials — is indexed locally in
+`data/leetcode.sqlite3` (full-text searchable). Rebuild it, and regenerate the
+runnable export, with:
+
+```bash
+python3 scripts/build_leetcode_db.py --verify   # build catalogue + runnable set
+python3 scripts/build_leetcode_db.py --search "sliding window two pointers"
+```
+
+LeetCode blocks automated catalogue requests, so the build reads a public JSON
+snapshot (`data/source/merged_problems.json`, downloaded on first run from
+`github.com/neenza/leetcode-problems`). The catalogue text is that snapshot's,
+kept for local practice use.
+
+Runnable problems are the subset that carries a verified reference solution
+and tests in this app's `class Solution` format: the 16 built-ins plus 50 more
+authored in `scripts/runnable_problems.py` (18 Easy, 27 Medium, 5 Hard),
+exported to `data/problems.json` — 66 runnable problems in total. To add one,
+append an entry there (slug, func_name, own-words statement, solution, tests),
+then rebuild with `--verify`. You can also put any JSON list with the same
+fields at `data/problems.json` (or set `PROBLEMS_JSON_PATH`) by hand; entries
+are validated and override built-ins by slug.
 
 In an interview, DSA questions cycle descriptive, MCQ, fill-in, and coding. Coding
 questions come from the bank and grow harder as the session progresses: Easy first,
