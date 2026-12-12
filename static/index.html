@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Local AI Interviewer</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<main class="shell">
+  <header class="topbar"><div><p class="eyebrow">LOCAL AI INTERVIEWER</p><h1>Practice like the real thing.</h1></div><div><div class="status">Local storage ready</div><button id="quit-server" class="danger top-quit">Quit local server</button></div></header>
+  <section id="setup" class="card setup">
+    <div><p class="eyebrow">NEW SESSION</p><h2>Choose your interview</h2><p class="muted">Pick a speech profile, an LLM backend, topics and minutes.</p></div>
+    <div><label>Speech profile</label><div class="profiles"><button class="profile active" data-mode="fast"><b>Fast</b><small>Kokoro TTS · LFM3-1.7B</small></button><button class="profile" data-mode="quality"><b>Quality</b><small>Qwen3-TTS · LFM3-Omni</small></button></div></div>
+    <div><label>LLM backend</label><div id="llm-providers" class="profiles"></div><p id="llm-note" class="muted"></p></div>
+    <div id="model-box"><label>llama.cpp model</label><select id="llama-model-select"></select><div class="model-row"><button id="activate-model" class="secondary">Load selected model</button><span id="llama-status" class="muted">Checking llama-server…</span></div></div>
+    <div><label>Topics</label><div id="topics" class="topics"></div><p id="skill-note" class="muted"></p></div>
+    <div class="startrow"><label>Minutes<input id="duration" type="number" value="20" min="5" max="120"></label><button id="open-practice" class="secondary">Coding practice</button><button id="start" class="primary">Start interview</button></div>
+  </section>
+  <section id="practice" class="card hidden">
+    <div class="practice-head"><div><p class="eyebrow">CODING PRACTICE</p><h2>LeetCode-style problems</h2><p class="muted" id="practice-count"></p></div><button id="practice-back" class="secondary">Back to interview setup</button></div>
+    <div class="practice-layout">
+      <aside>
+        <div class="practice-filters"><input id="problem-search" type="search" placeholder="Search problems or tags"><div id="difficulty-filters" class="topics"></div></div>
+        <div id="problem-list"></div>
+      </aside>
+      <div id="problem-detail" class="hidden">
+        <h3 id="pd-title"></h3>
+        <div class="pd-meta"><span id="pd-difficulty" class="badge"></span><span id="pd-tags" class="muted"></span></div>
+        <div class="question-tools"><button id="pd-tab-desc" class="secondary">Description</button><button id="pd-tab-sol" class="secondary">Solution</button></div>
+        <div id="pd-description"></div>
+        <div id="pd-solution" class="hidden"></div>
+        <div class="editor-head"><span>Python</span><select id="editor-mode"><option value="compiler">Code editor + compiler</option><option value="textpad">Textpad (notes only)</option></select></div>
+        <textarea id="code-editor" spellcheck="false"></textarea>
+        <div class="actions"><button id="run-code" class="secondary">▶ Run</button><button id="submit-code" class="primary">Submit</button></div>
+        <div id="code-status" class="muted"></div>
+        <div id="test-results"></div>
+      </div>
+    </div>
+  </section>
+  <section id="interview" class="hidden">
+    <div class="interview-grid">
+      <div class="card media"><div class="avatar"><span>◎</span><div><b>AI interviewer</b><small id="avatar-state">Ready when you are</small></div></div><div class="camera"><video id="camera" autoplay muted playsinline></video><span id="camera-placeholder">Candidate camera is optional</span></div><div class="controls"><button id="record" class="record">● Record answer</button><button id="camera-toggle" class="secondary">Enable camera</button></div><div id="transcript" class="transcript">Your transcript will appear here.</div></div>
+      <div class="card question"><div class="meta"><span id="progress">QUESTION</span><span id="difficulty">DIFFICULTY</span><span id="timer">01:30</span></div><div class="question-tools"><button id="read-question" class="secondary">🔊 Read question</button><button id="mute-tts" class="secondary">Mute TTS</button><span id="tts-note" class="muted"></span></div><h2 id="question">Loading question…</h2><div id="options" class="options"></div><div id="coding-box" class="hidden"><div id="coding-info"></div><label>Your code (Python)</label><textarea id="code-answer" spellcheck="false"></textarea></div><textarea id="answer" placeholder="Speak your answer or type it here…"></textarea><div class="actions"><button id="hint" class="secondary">Ask for hint</button><button id="skip" class="secondary">Skip</button><button id="submit" class="primary">Submit answer</button></div><div id="hint-box" class="hint hidden"></div></div>
+    </div>
+    <div class="session-actions"><button id="finish" class="finish">Finish interview</button></div>
+  </section>
+  <section id="report" class="card hidden"><p class="eyebrow">SESSION REPORT</p><h2>What to improve next</h2><div id="report-content" class="report"></div><button onclick="location.reload()" class="primary">Start another session</button></section>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>

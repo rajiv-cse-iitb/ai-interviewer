@@ -1,0 +1,4 @@
+# Optional: in-process LFM3 GGUF inference (the "lfm3-direct" backend).
+# The default lfm3-llamacpp backend does not need this package.
+# A recent llama-cpp-python build is required for the `lfm3` architecture.
+llama-cpp-python>=0.3.16

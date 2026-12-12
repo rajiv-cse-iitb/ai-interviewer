@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+data/*.sqlite3
+data/media/*
+data/*.log
+data/*.pid
+vendor/
+*.gguf
+conversation-*.txt
+trajectory-*.json
